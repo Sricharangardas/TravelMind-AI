@@ -149,45 +149,53 @@ document.addEventListener('DOMContentLoaded', () => {
             // Show loading state
             loadingState.classList.remove('hidden');
             
-            let itineraryData;
-            try {
-                // Call our Vercel Serverless Function
-                const response = await fetch('/api/generate', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(requestData)
-                });
+            // Simulate a brief loading period for UX
+            setTimeout(() => {
+                const destinationInput = requestData.destination.toLowerCase().trim();
+                let destData = window.travelDataset[destinationInput];
                 
-                if (!response.ok) {
-                    if (response.status === 504) {
-                        throw new Error('Vercel serverless function timed out (10s limit). Please try again.');
-                    }
-                    const errorData = await response.json().catch(() => ({}));
-                    const errorMessage = errorData.details ? `${errorData.error}: ${errorData.details}` : (errorData.error || 'Failed to generate itinerary');
-                    throw new Error(errorMessage);
+                // Fuzzy match if exact match fails
+                if (!destData) {
+                    const keys = Object.keys(window.travelDataset);
+                    const match = keys.find(k => k !== 'default' && destinationInput.includes(k));
+                    destData = match ? window.travelDataset[match] : window.travelDataset['default'];
                 }
                 
-                itineraryData = await response.json();
-            } catch (err) {
-                console.error("Failed to fetch from Gemini API", err);
-                alert(`Error: ${err.message}. \n\nIf you are testing locally without Vercel Dev, the Python API won't run. If you are on Vercel, make sure GEMINI_API_KEY is set.`);
+                // Determine budget category
+                let budgetKey = requestData.budget.toLowerCase();
+                if (!['budget', 'moderate', 'luxury'].includes(budgetKey)) budgetKey = 'moderate';
+                
+                // Prepare available activities and restaurants
+                const availableSightseeing = [...destData.sightseeing].sort(() => 0.5 - Math.random());
+                const availableRestaurants = [...destData.restaurants[budgetKey]].sort(() => 0.5 - Math.random());
+                
+                const itineraryData = { itinerary: [] };
+                
+                for (let i = 1; i <= requestData.days; i++) {
+                    const morningSpot = availableSightseeing.pop() || { place: "City Exploration", description: "Enjoy a relaxed morning walking around the local neighborhood." };
+                    const afternoonSpot = availableSightseeing.pop() || { place: "Cultural Site", description: "Discover the rich history and culture of the area." };
+                    const eveningSpot = availableRestaurants.pop() || destData.restaurants[budgetKey][0];
+                    
+                    itineraryData.itinerary.push({
+                        day: i,
+                        morning: morningSpot,
+                        afternoon: afternoonSpot,
+                        evening: { place: `Dinner at ${eveningSpot.place}`, description: eveningSpot.description }
+                    });
+                }
+                
+                // Hide loading state and show generated plan
                 loadingState.classList.add('hidden');
-                return;
-            }
-            
-            // Hide loading state and show generated plan
-            loadingState.classList.add('hidden');
-            plannerForm.classList.add('hidden');
-            generatedPlanContainer.classList.remove('hidden');
-            
-            planMeta.innerText = `${requestData.days} Days • ${requestData.destination} • ${requestData.travelType.charAt(0).toUpperCase() + requestData.travelType.slice(1)} Trip`;
-            
-            // Generate Itinerary UI from API response
-            let html = '';
-            
-            if (itineraryData && itineraryData.itinerary) {
+                plannerForm.classList.add('hidden');
+                generatedPlanContainer.classList.remove('hidden');
+                
+                planMeta.innerHTML = `${requestData.days} Days • ${destData.name}, ${destData.country} • ${requestData.travelType} Trip
+                                      <div style="margin-top: 8px; font-size: 0.95rem; color: var(--color-primary); font-weight: 500;">
+                                          <i class="fa-solid fa-calendar-check" style="margin-right: 5px;"></i> Best time to visit: ${destData.best_time}
+                                      </div>`;
+                
+                // Generate Itinerary UI from dataset
+                let html = '';
                 itineraryData.itinerary.forEach(dayInfo => {
                     html += `
                     <div class="itinerary-day glass-card" style="margin-bottom: 20px; padding: 20px; text-align: left;">
@@ -210,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <li style="display: flex; align-items: flex-start; gap: 12px;">
                                 <i class="fa-solid fa-moon" style="color: var(--color-secondary); font-size: 1.2rem; margin-top: 4px;"></i> 
                                 <div>
-                                    <strong style="font-size: 1.05rem;">Evening at ${dayInfo.evening.place}</strong>
+                                    <strong style="font-size: 1.05rem;">${dayInfo.evening.place}</strong>
                                     <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 4px; line-height: 1.5;">${dayInfo.evening.description}</p>
                                 </div>
                             </li>
@@ -218,9 +226,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     `;
                 });
-            }
-            
-            itineraryContent.innerHTML = html;
+                
+                itineraryContent.innerHTML = html;
+                
+            }, 1500);
         });
         
         resetPlannerBtn.addEventListener('click', () => {
