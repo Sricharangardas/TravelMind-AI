@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMind AI | Plan Your Dream Trip with AI</title>
+    <meta name="description" content="Plan your dream trip with TravelMind AI. Experience AI-generated itineraries, budget optimization, and smart travel recommendations.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-plane-departure logo-icon"></i>
+                TravelMind <span class="text-gradient">AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#planner">AI Planner</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#planner" class="btn btn-primary btn-sm">Try for Free</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-bg-elements">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="glow-orb orb-3"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content" data-aos="fade-up">
+                <div class="badge">✨ Powered by Next-Gen AI</div>
+                <h1 class="hero-title">Plan Your <span class="text-gradient">Dream Trip</span> with AI</h1>
+                <p class="hero-subtitle">Experience the future of travel. Smart itineraries, budget optimization, and personalized recommendations generated in seconds.</p>
+                <div class="hero-buttons">
+                    <a href="#planner" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Start Planning
+                    </a>
+                    <a href="#destinations" class="btn btn-secondary">
+                        Explore Destinations
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual" data-aos="fade-left">
+                <!-- Floating Elements representing AI thought process -->
+                <div class="floating-card card-1">
+                    <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="card-text">Finding best spots...</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="card-text">Optimizing budget...</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon"><i class="fa-regular fa-calendar-check"></i></div>
+                    <div class="card-text">Itinerary ready!</div>
+                </div>
+                <!-- Main globe/abstract visual placeholder -->
+                <div class="hero-image-wrapper">
+                    <div class="abstract-globe">
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <i class="fa-solid fa-earth-americas globe-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section id="about" class="about section-padding">
+        <div class="container about-container">
+            <div class="about-visual" data-aos="fade-right">
+                <div class="glass-panel about-panel">
+                    <i class="fa-solid fa-robot about-ai-icon"></i>
+                    <div class="pulse-ring"></div>
+                </div>
+            </div>
+            <div class="about-content" data-aos="fade-left">
+                <h2 class="section-title">The Future of <span class="text-gradient">Travel Planning</span></h2>
+                <p class="section-desc">At TravelMind AI, our mission is to eliminate the stress of trip planning. We combine cutting-edge artificial intelligence with vast travel databases to craft the perfect journey tailored specifically to your preferences, budget, and travel style.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box glass-card">
+                        <h3 class="stat-number" data-target="10000">0</h3>
+                        <p class="stat-label">Trips Planned</p>
+                    </div>
+                    <div class="stat-box glass-card">
+                        <h3 class="stat-number" data-target="500">0</h3>
+                        <p class="stat-label">Destinations</p>
+                    </div>
+                    <div class="stat-box glass-card">
+                        <h3 class="stat-number" data-target="99">0</h3>
+                        <p class="stat-label">% Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features section-padding bg-alt">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Smart <span class="text-gradient">Features</span></h2>
+                <p class="section-desc">Everything you need to plan the perfect getaway, powered by AI.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>AI Trip Planner</h3>
+                    <p>Instant, custom itineraries based on your unique preferences and interests.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Budget Calculator</h3>
+                    <p>Real-time cost estimations and smart suggestions to stretch your budget.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fa-solid fa-hotel"></i></div>
+                    <h3>Hotel Recommendations</h3>
+                    <p>Curated stays that match your vibe, from luxury resorts to cozy hostels.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+                    <h3>Smart Itinerary</h3>
+                    <p>Optimized daily routes to save time and maximize your experiences.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+                    <h3>Weather Insights</h3>
+                    <p>Predictive weather forecasting to help you pack right and plan activities.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>Nearby Attractions</h3>
+                    <p>Discover hidden gems and popular spots around your chosen location.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                    <h3>Group Trip Planning</h3>
+                    <p>Collaborative tools to vote on plans and sync with your travel buddies.</p>
+                </div>
+                <div class="feature-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Travel Safety Tips</h3>
+                    <p>Up-to-date local advisories, emergency numbers, and cultural norms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations" class="destinations section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Trending <span class="text-gradient">Destinations</span></h2>
+                <p class="section-desc">Get inspired by top locations chosen by our AI for this season.</p>
+            </div>
+            
+            <div class="destinations-grid">
+                <!-- Kerala -->
+                <div class="dest-card glass-card" data-aos="zoom-in">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Kerala, India</h3>
+                        <p>God's Own Country, famous for its backwaters, eco-tourism, and lush green landscapes.</p>
+                    </div>
+                </div>
+                <!-- Goa -->
+                <div class="dest-card glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Goa, India</h3>
+                        <p>Pristine beaches, vibrant nightlife, and a rich blend of Indian and Portuguese culture.</p>
+                    </div>
+                </div>
+                <!-- Tokyo -->
+                <div class="dest-card glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Tokyo, Japan</h3>
+                        <p>A dazzling mix of ultramodern neon-lit skyscrapers and historic temples.</p>
+                    </div>
+                </div>
+                <!-- Bali -->
+                <div class="dest-card glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Bali, Indonesia</h3>
+                        <p>An island paradise with forested volcanic mountains, iconic rice paddies, and coral reefs.</p>
+                    </div>
+                </div>
+                <!-- Dubai -->
+                <div class="dest-card glass-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Dubai, UAE</h3>
+                        <p>A city of superlatives known for luxury shopping, ultramodern architecture, and nightlife.</p>
+                    </div>
+                </div>
+                <!-- Paris -->
+                <div class="dest-card glass-card" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&q=80&w=800');">
+                        <div class="dest-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <div class="dest-info">
+                        <h3>Paris, France</h3>
+                        <p>The global center for art, fashion, gastronomy, and culture, featuring the Eiffel Tower.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Trip Planner Section -->
+    <section id="planner" class="planner section-padding relative-section">
+        <div class="glow-orb orb-4"></div>
+        <div class="container">
+            <div class="planner-wrapper glass-panel" data-aos="fade-up">
+                <div class="planner-header text-center">
+                    <h2 class="section-title">Design Your <span class="text-gradient">Journey</span></h2>
+                    <p>Tell our AI what you're looking for, and we'll handle the rest.</p>
+                </div>
+                
+                <form id="ai-planner-form" class="planner-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="destination"><i class="fa-solid fa-location-arrow"></i> Destination</label>
+                            <input type="text" id="destination" placeholder="Where do you want to go?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="days"><i class="fa-regular fa-clock"></i> Duration (Days)</label>
+                            <input type="number" id="days" placeholder="e.g., 7" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget"><i class="fa-solid fa-money-bill-wave"></i> Budget</label>
+                            <select id="budget" required>
+                                <option value="" disabled selected>Select Budget</option>
+                                <option value="budget">Backpacker / Budget</option>
+                                <option value="moderate">Moderate / Standard</option>
+                                <option value="luxury">Luxury / Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="travel-type"><i class="fa-solid fa-user-group"></i> Travel Type</label>
+                            <select id="travel-type" required>
+                                <option value="" disabled selected>Who is traveling?</option>
+                                <option value="solo">Solo</option>
+                                <option value="couple">Couple</option>
+                                <option value="family">Family</option>
+                                <option value="friends">Friends Group</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="activities"><i class="fa-solid fa-icons"></i> Preferred Activities</label>
+                        <input type="text" id="activities" placeholder="e.g., Beaches, Museums, Hiking, Nightlife">
+                    </div>
+                    
+                    <div class="form-submit text-center">
+                        <button type="submit" class="btn btn-primary btn-glow btn-large" id="generate-btn">
+                            <i class="fa-solid fa-microchip"></i> Generate Plan
+                        </button>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div class="ai-loading-state hidden" id="loading-state">
+                        <div class="loader">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="loading-text">TravelMind AI is crafting your perfect itinerary...</p>
+                    </div>
+                </form>
+                
+                <!-- Generated Plan Container -->
+                <div id="generated-plan-container" class="hidden" style="margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 40px;">
+                    <div class="text-center" style="margin-bottom: 30px;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 10px;">Your Custom <span class="text-gradient">Itinerary</span></h3>
+                        <p id="plan-meta" style="color: var(--color-text-muted);"></p>
+                    </div>
+                    <div id="itinerary-content" class="itinerary-content"></div>
+                    <div class="text-center" style="margin-top: 30px;">
+                        <button class="btn btn-secondary" id="reset-planner-btn"><i class="fa-solid fa-rotate-left"></i> Plan Another Trip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials section-padding bg-alt">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Traveler <span class="text-gradient">Stories</span></h2>
+                <p class="section-desc">See what others are saying about their AI-planned adventures.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">"TravelMind AI completely took the stress out of our honeymoon planning. The recommendations for Bali were spot on, hidden from the usual tourist traps!"</p>
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah J." class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Sarah J.</h4>
+                            <p>Couple Trip • Bali</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">"As a solo backpacker, budget is everything. The budget calculator and hostel recommendations in Europe saved me hundreds of dollars. Amazing tool!"</p>
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mike T." class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Mike T.</h4>
+                            <p>Solo Trip • Europe</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">"Planning a trip for a family of 5 is usually a nightmare. This AI planner found activities everyone loved and a perfect resort in Goa. Highly recommend!"</p>
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya M." class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Priya M.</h4>
+                            <p>Family Trip • Goa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq section-padding bg-alt">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item glass-card" data-aos="fade-up">
+                    <div class="faq-question">
+                        <h3>How does AI trip planning work?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our AI uses advanced machine learning models trained on millions of travel logs, reviews, and maps. When you enter your preferences, it cross-references real-time data to generate a customized, optimized itinerary in seconds.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up">
+                    <div class="faq-question">
+                        <h3>Is the budget calculation accurate?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we pull live pricing data for flights, accommodations, and local activities to give you a highly accurate estimate. We also include a 10% buffer for unexpected expenses.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up">
+                    <div class="faq-question">
+                        <h3>Can I edit the generated itinerary?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! The AI provides a starting point. You can swap activities, change dates, or completely overhaul specific days using our drag-and-drop itinerary builder (available in Pro).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-plane-departure logo-icon"></i>
+                    TravelMind <span class="text-gradient">AI</span>
+                </a>
+                <p>Revolutionizing travel with artificial intelligence. Plan smarter, travel better.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> hello@travelmind.ai</li>
+                    <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 123 AI Boulevard, Tech City</li>
+                </ul>
+            </div>
+            
+            <div class="footer-col newsletter-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe for the latest travel tips and AI updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelMind AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Icon -->
+    <div class="floating-chatbot">
+        <div class="chatbot-pulse"></div>
+        <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
