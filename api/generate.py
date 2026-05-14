@@ -1,6 +1,7 @@
 from http.server import BaseHTTPRequestHandler
 import json
 import os
+import traceback
 import google.generativeai as genai
 
 class handler(BaseHTTPRequestHandler):
@@ -67,10 +68,12 @@ class handler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(parsed_data).encode('utf-8'))
             
         except Exception as e:
+            # Print to stderr so it shows up in Vercel Runtime Logs
+            traceback.print_exc()
             self.send_response(500)
             self.send_header('Content-type', 'application/json')
             self.end_headers()
-            error_response = json.dumps({"error": "Failed to generate itinerary", "details": str(e)})
+            error_response = json.dumps({"error": "Failed to generate itinerary", "details": repr(e)})
             self.wfile.write(error_response.encode('utf-8'))
             
     def do_OPTIONS(self):
