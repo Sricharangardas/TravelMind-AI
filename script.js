@@ -161,8 +161,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 
                 if (!response.ok) {
+                    if (response.status === 504) {
+                        throw new Error('Vercel serverless function timed out (10s limit). Please try again.');
+                    }
                     const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.error || errorData.details || 'Failed to generate itinerary');
+                    const errorMessage = errorData.details ? `${errorData.error}: ${errorData.details}` : (errorData.error || 'Failed to generate itinerary');
+                    throw new Error(errorMessage);
                 }
                 
                 itineraryData = await response.json();
