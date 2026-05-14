@@ -161,13 +161,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 
                 if (!response.ok) {
-                    throw new Error('Failed to generate itinerary');
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || errorData.details || 'Failed to generate itinerary');
                 }
                 
                 itineraryData = await response.json();
             } catch (err) {
                 console.error("Failed to fetch from Gemini API", err);
-                alert("Sorry, we couldn't generate an itinerary right now. Please try again later.");
+                alert(`Error: ${err.message}. \n\nIf you are testing locally without Vercel Dev, the Python API won't run. If you are on Vercel, make sure GEMINI_API_KEY is set.`);
                 loadingState.classList.add('hidden');
                 return;
             }
